@@ -31,7 +31,7 @@
      action:"在依赖清单中区分直接依赖和间接依赖，复核许可、版本和批准到期日。",
      evidence:"样例批准过期会阻断，替换依赖后通过。测试也覆盖依赖环和未知引用。"},
     {id:"patrol",title:"安全设备巡检与 Linux 抓包",group:"网络安全运维",
-     repo:repository+"resume-projects-01-40/tree/main/"+encodeURIComponent("简历35"),
+     repo:repository+"security-device-inspection",
      skills:["python","linux","tcp","k8s","prom","http","test"],
      action:"使用 ss、tcpdump 和 curl 验证本地服务恢复。提供 K3s 部署清单，将巡检样例转换为监控指标。",
      evidence:"Linux 本地实抓了恢复前后流量。Prometheus 在本机验证覆盖率告警与恢复采集。"}
