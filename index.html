@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>岗位与作品集工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="src/core.js"></script>
+  <script defer src="src/docx.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <h1>岗位与作品集工作台</h1>
+    <p>粘贴招聘要求，挑出有证据的项目，再导出可编辑简历。</p>
+    <nav aria-label="工作区"><a href="#job">岗位要求</a><a href="#projects">项目选择</a><a href="#resume">简历预览</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="job" class="layout" aria-label="岗位匹配">
+    <div class="panel">
+      <h2>岗位要求</h2>
+      <div class="row preset-row" aria-label="加载岗位示例">
+        <button type="button" data-preset="java">Java 后端</button>
+        <button type="button" data-preset="ai">AI 应用</button>
+        <button type="button" data-preset="ops">网安运维</button>
+      </div>
+      <label for="role">目标岗位</label>
+      <input id="role" maxlength="60">
+      <label for="jd">招聘描述</label>
+      <textarea id="jd" rows="6" maxlength="8000" placeholder="可以直接粘贴招聘描述"></textarea>
+      <label for="extra">手动补充的技能</label>
+      <input id="extra" maxlength="300" placeholder="例如 PostgreSQL，Kubernetes">
+      <div class="row actions">
+        <button class="primary" type="button" id="recommend">推荐两项项目</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>岗位要求与项目证据</h2>
+      <div class="stats" aria-label="覆盖统计">
+        <div><span>必需技能</span><strong id="required">0 / 0</strong></div>
+        <div><span>加分技能</span><strong id="bonus">0 / 0</strong></div>
+      </div>
+      <ul class="requirements" id="coverage"></ul>
+    </div>
+  </section>
+  <section id="projects" class="panel">
+    <div class="heading-row"><h2>选择项目</h2><span id="selection-hint"></span></div>
+    <div class="project-list" id="project-list"></div>
+  </section>
+  <section id="resume" class="layout resume-section" aria-label="编辑和下载简历">
+    <div class="panel">
+      <h2>个人资料</h2>
+      <p class="hint">文字草稿保存在此浏览器。照片在本次打开期间使用。</p>
+      <label for="name">姓名</label>
+      <input id="name" maxlength="35" autocomplete="name">
+      <label for="contact">手机或邮箱</label>
+      <input id="contact" maxlength="80">
+      <label for="education">学校、专业和毕业时间</label>
+      <input id="education" maxlength="92" placeholder="例如 某大学 · 计算机科学与技术 · 2027.06">
+      <label for="photo">照片（可选，JPG 或 PNG）</label>
+      <input type="file" id="photo" accept="image/jpeg,image/png">
+      <button type="button" id="remove-photo" hidden>移除照片</button>
+      <div class="row actions">
+        <button class="primary" type="button" id="download-word">下载可编辑 Word</button>
+        <button type="button" id="download-match">下载匹配记录</button>
+      </div>
+      <p class="hint">项目卡片使用已有作品的本地测试记录。投递时按自己的实际贡献修改。</p>
+    </div>
+    <div class="panel paper" id="preview"></div>
+  </section>
+  <div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+</main>
+</body>
+</html>
